@@ -1,0 +1,16 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="Codegen" type="Application" factoryName="Application">
+    <option name="MAIN_CLASS_NAME" value="dev.bskok.Main" />
+    <module name="pjp-interpret" />
+    <option name="PROGRAM_PARAMETERS" value="./src/main/resources/in.txt ./src/main/resources/out.txt" />
+    <extension name="coverage">
+      <pattern>
+        <option name="PATTERN" value="dev.bskok.*" />
+        <option name="ENABLED" value="true" />
+      </pattern>
+    </extension>
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>

@@ -1,0 +1,10 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="VM" type="Application" factoryName="Application">
+    <option name="MAIN_CLASS_NAME" value="dev.bskok.Main" />
+    <module name="pjp-interpret" />
+    <option name="PROGRAM_PARAMETERS" value="--run ./src/main/resources/out.txt" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>
