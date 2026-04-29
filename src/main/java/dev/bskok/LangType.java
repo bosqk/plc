@@ -5,6 +5,7 @@ public enum LangType {
     FLOAT,
     BOOL,
     STRING,
+    FILE,
     ERROR
 }
 

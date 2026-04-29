@@ -78,6 +78,30 @@ public interface PjpLangListener extends ParseTreeListener {
 	 */
 	void exitWriteStatement(PjpLangParser.WriteStatementContext ctx);
 	/**
+	 * Enter a parse tree produced by the {@code FileOpenStatement}
+	 * labeled alternative in {@link PjpLangParser#statement}.
+	 * @param ctx the parse tree
+	 */
+	void enterFileOpenStatement(PjpLangParser.FileOpenStatementContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code FileOpenStatement}
+	 * labeled alternative in {@link PjpLangParser#statement}.
+	 * @param ctx the parse tree
+	 */
+	void exitFileOpenStatement(PjpLangParser.FileOpenStatementContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code FileAppendStatement}
+	 * labeled alternative in {@link PjpLangParser#statement}.
+	 * @param ctx the parse tree
+	 */
+	void enterFileAppendStatement(PjpLangParser.FileAppendStatementContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code FileAppendStatement}
+	 * labeled alternative in {@link PjpLangParser#statement}.
+	 * @param ctx the parse tree
+	 */
+	void exitFileAppendStatement(PjpLangParser.FileAppendStatementContext ctx);
+	/**
 	 * Enter a parse tree produced by the {@code BlockStatement}
 	 * labeled alternative in {@link PjpLangParser#statement}.
 	 * @param ctx the parse tree

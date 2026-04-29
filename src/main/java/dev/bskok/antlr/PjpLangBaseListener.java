@@ -89,6 +89,30 @@ public class PjpLangBaseListener implements PjpLangListener {
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
+	@Override public void enterFileOpenStatement(PjpLangParser.FileOpenStatementContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitFileOpenStatement(PjpLangParser.FileOpenStatementContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterFileAppendStatement(PjpLangParser.FileAppendStatementContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitFileAppendStatement(PjpLangParser.FileAppendStatementContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
 	@Override public void enterBlockStatement(PjpLangParser.BlockStatementContext ctx) { }
 	/**
 	 * {@inheritDoc}

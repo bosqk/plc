@@ -1,4 +1,5 @@
-int a;
-a = 20;
-
-write a;
+int N;
+N = 10;
+File a;
+fopen a, "test.txt";
+fappend a, 1, "A", N;
