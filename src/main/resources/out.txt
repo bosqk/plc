@@ -1,6 +1,18 @@
-push I 0
+push S ""
+save b
+push S ""
 save a
-push I 20
+push S "ahoj"
+save b
+load b
+pop
+load b
+push I 1
+charat
+print 1
+load b
+push I 1
+charat
 save a
 load a
 pop

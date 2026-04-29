@@ -30,7 +30,7 @@ expression:
     | <assoc=right> ID '=' expression # Assignment
     | '(' expression ')' # Parentheses
     | literal # LiteralExpr
-    | ID # VariableExpr
+    | (ID | ID '[' INT ']') # VariableExpr
     ;
 
 literal: INT | FLOAT | BOOL | STRING ;

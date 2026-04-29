@@ -274,6 +274,11 @@ public class Codegen extends PjpLangBaseVisitor<LangType> {
     public LangType visitVariableExpr(PjpLangParser.VariableExprContext ctx) {
         String id = ctx.ID().getText();
         emit(Instruction.withValue("load", id));
+        if (ctx.INT() != null) {
+            int index = Integer.parseInt(ctx.INT().getText());
+            emit(Instruction.full("push", "I", index));
+            emit(Instruction.op("charat"));
+        }
         return variableTypes.get(id);
     }
 

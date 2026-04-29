@@ -270,6 +270,11 @@ public class TypeChecker extends PjpLangBaseVisitor<LangType> {
             report(ctx.ID().getSymbol(), "Variable '" + id + "' must be declared before use.");
             return LangType.ERROR;
         }
+
+        if(ctx.INT() != null && type != LangType.STRING) {
+            report(ctx.ID().getSymbol(), "Only STRING variables can be indexed, but '" + id + "' is of type " + type + ".");
+            return LangType.ERROR;
+        }
         return type;
     }
 

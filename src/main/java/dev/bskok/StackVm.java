@@ -68,7 +68,7 @@ public class StackVm {
                 requireArgCount(parts, 2, lineNo, op);
                 yield Instruction.withValue(op, parts[1]);
             }
-            case "mod", "concat", "and", "or", "not", "itof", "pop" -> Instruction.op(op);
+            case "mod", "concat", "and", "or", "not", "itof", "pop", "charat" -> Instruction.op(op);
             default -> throw new IllegalArgumentException("Unknown opcode at line " + lineNo + ": " + op);
         };
     }
@@ -81,6 +81,15 @@ public class StackVm {
 
             switch (op) {
                 case "label" -> {
+                    pc++;
+                }
+                case "charat" -> {
+                    int index = asInt(stack.pop());
+                    String str = String.valueOf(stack.pop());
+                    if (index < 0 || index >= str.length()) {
+                        throw new IllegalStateException("charAt index out of bounds: " + index);
+                    }
+                    stack.push(String.valueOf(str.charAt(index)));
                     pc++;
                 }
                 case "jmp" -> {

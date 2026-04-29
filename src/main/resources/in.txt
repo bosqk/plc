@@ -1,4 +1,6 @@
-int a;
-a = 20;
-
+string b;
+string a;
+b = "ahoj";
+write b[1];
+a = b[1];
 write a;
