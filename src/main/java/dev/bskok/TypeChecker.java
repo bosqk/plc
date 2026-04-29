@@ -101,6 +101,48 @@ public class TypeChecker extends PjpLangBaseVisitor<LangType> {
     }
 
     @Override
+    public LangType visitForStatement(PjpLangParser.ForStatementContext ctx) {
+        LangType initExprType = null;
+        if (ctx.forInit() != null) {
+            if (ctx.forInit().type() != null) {
+                LangType declaredType = parseDeclaredType(ctx.forInit().type());
+                for (var idToken : ctx.forInit().idList().ID()) {
+                    String id = idToken.getText();
+                    if (symbols.containsKey(id)) {
+                        report(idToken.getSymbol(), "Variable '" + id + "' is already declared.");
+                        continue;
+                    }
+                    symbols.put(id, declaredType);
+                }
+            } else {
+                initExprType = visit(ctx.forInit().expression());
+            }
+        }
+
+        if (ctx.forCond() != null) {
+            LangType conditionType = visit(ctx.forCond().expression());
+            if (conditionType != LangType.BOOL && conditionType != LangType.ERROR) {
+                report(ctx.forCond().getStart(), "For loop condition must be bool, got " + conditionType + ".");
+            }
+        }
+
+        if (ctx.forUpdate() != null) {
+            LangType updateType = visit(ctx.forUpdate().expression());
+            if (initExprType != null && initExprType != LangType.ERROR && updateType != LangType.ERROR
+                && initExprType != updateType) {
+                report(ctx.forUpdate().getStart(), "For loop initialization and update expressions must be of the same type, got " + initExprType + " and " + updateType + ".");
+            }
+
+            if (!isNumeric(updateType) && updateType != LangType.ERROR) {
+                report(ctx.forUpdate().getStart(), "For loop update expression must be numeric, got " + updateType + ".");
+            }
+        }
+
+        visit(ctx.statement());
+        return LangType.ERROR;
+    }
+
+    @Override
     public LangType visitAssignment(PjpLangParser.AssignmentContext ctx) {
         String id = ctx.ID().getText();
         LangType leftType = symbols.get(id);

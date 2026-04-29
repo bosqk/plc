@@ -12,11 +12,16 @@ statement:
     | '{' statement* '}' # BlockStatement
     | 'if' '(' expression ')' statement ('else' statement)? # IfStatement
     | 'while' '(' expression ')' statement # WhileStatement
+    | 'for' '(' forInit? ';' forCond? ';' forUpdate? ')' statement # ForStatement
     ;
 
 type: 'int' | 'float' | 'bool' | 'string' ;
 idList: ID (',' ID)* ;
 expressionList: expression (',' expression)* ;
+
+forInit: type idList | expression ;
+forCond: expression ;
+forUpdate: expression ;
 
 expression:
     '-' expression # Unaryminus

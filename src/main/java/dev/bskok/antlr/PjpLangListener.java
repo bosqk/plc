@@ -114,6 +114,18 @@ public interface PjpLangListener extends ParseTreeListener {
 	 */
 	void exitWhileStatement(PjpLangParser.WhileStatementContext ctx);
 	/**
+	 * Enter a parse tree produced by the {@code ForStatement}
+	 * labeled alternative in {@link PjpLangParser#statement}.
+	 * @param ctx the parse tree
+	 */
+	void enterForStatement(PjpLangParser.ForStatementContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code ForStatement}
+	 * labeled alternative in {@link PjpLangParser#statement}.
+	 * @param ctx the parse tree
+	 */
+	void exitForStatement(PjpLangParser.ForStatementContext ctx);
+	/**
 	 * Enter a parse tree produced by {@link PjpLangParser#type}.
 	 * @param ctx the parse tree
 	 */
@@ -143,6 +155,36 @@ public interface PjpLangListener extends ParseTreeListener {
 	 * @param ctx the parse tree
 	 */
 	void exitExpressionList(PjpLangParser.ExpressionListContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link PjpLangParser#forInit}.
+	 * @param ctx the parse tree
+	 */
+	void enterForInit(PjpLangParser.ForInitContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link PjpLangParser#forInit}.
+	 * @param ctx the parse tree
+	 */
+	void exitForInit(PjpLangParser.ForInitContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link PjpLangParser#forCond}.
+	 * @param ctx the parse tree
+	 */
+	void enterForCond(PjpLangParser.ForCondContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link PjpLangParser#forCond}.
+	 * @param ctx the parse tree
+	 */
+	void exitForCond(PjpLangParser.ForCondContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link PjpLangParser#forUpdate}.
+	 * @param ctx the parse tree
+	 */
+	void enterForUpdate(PjpLangParser.ForUpdateContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link PjpLangParser#forUpdate}.
+	 * @param ctx the parse tree
+	 */
+	void exitForUpdate(PjpLangParser.ForUpdateContext ctx);
 	/**
 	 * Enter a parse tree produced by the {@code LogicalNot}
 	 * labeled alternative in {@link PjpLangParser#expression}.

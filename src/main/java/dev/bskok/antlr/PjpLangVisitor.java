@@ -73,6 +73,13 @@ public interface PjpLangVisitor<T> extends ParseTreeVisitor<T> {
 	 */
 	T visitWhileStatement(PjpLangParser.WhileStatementContext ctx);
 	/**
+	 * Visit a parse tree produced by the {@code ForStatement}
+	 * labeled alternative in {@link PjpLangParser#statement}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitForStatement(PjpLangParser.ForStatementContext ctx);
+	/**
 	 * Visit a parse tree produced by {@link PjpLangParser#type}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
@@ -90,6 +97,24 @@ public interface PjpLangVisitor<T> extends ParseTreeVisitor<T> {
 	 * @return the visitor result
 	 */
 	T visitExpressionList(PjpLangParser.ExpressionListContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link PjpLangParser#forInit}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitForInit(PjpLangParser.ForInitContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link PjpLangParser#forCond}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitForCond(PjpLangParser.ForCondContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link PjpLangParser#forUpdate}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitForUpdate(PjpLangParser.ForUpdateContext ctx);
 	/**
 	 * Visit a parse tree produced by the {@code LogicalNot}
 	 * labeled alternative in {@link PjpLangParser#expression}.

@@ -132,6 +132,23 @@ public class Codegen extends PjpLangBaseVisitor<LangType> {
     }
 
     @Override
+    public LangType visitForStatement(PjpLangParser.ForStatementContext ctx) {
+        int startLabel = newLabel();
+        int endLabel = newLabel();
+
+        visit(ctx.forInit());
+        emit(Instruction.withValue("label", startLabel));
+        visit(ctx.forCond());
+        emit(Instruction.withValue("fjmp", endLabel));
+        visit(ctx.statement());
+        visit(ctx.forUpdate());
+        emit(Instruction.withValue("jmp", startLabel));
+        emit(Instruction.withValue("label", endLabel));
+
+        return LangType.ERROR;
+    }
+
+    @Override
     public LangType visitAssignment(PjpLangParser.AssignmentContext ctx) {
         String id = ctx.ID().getText();
         LangType target = variableTypes.get(id);

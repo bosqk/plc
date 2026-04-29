@@ -1,8 +1,0 @@
-push I 0
-save a
-push I 20
-save a
-load a
-pop
-load a
-print 1
