@@ -134,6 +134,16 @@ public interface PjpLangListener extends ParseTreeListener {
 	 */
 	void exitIdList(PjpLangParser.IdListContext ctx);
 	/**
+	 * Enter a parse tree produced by {@link PjpLangParser#idDecl}.
+	 * @param ctx the parse tree
+	 */
+	void enterIdDecl(PjpLangParser.IdDeclContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link PjpLangParser#idDecl}.
+	 * @param ctx the parse tree
+	 */
+	void exitIdDecl(PjpLangParser.IdDeclContext ctx);
+	/**
 	 * Enter a parse tree produced by {@link PjpLangParser#expressionList}.
 	 * @param ctx the parse tree
 	 */
@@ -143,6 +153,16 @@ public interface PjpLangListener extends ParseTreeListener {
 	 * @param ctx the parse tree
 	 */
 	void exitExpressionList(PjpLangParser.ExpressionListContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link PjpLangParser#lSide}.
+	 * @param ctx the parse tree
+	 */
+	void enterLSide(PjpLangParser.LSideContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link PjpLangParser#lSide}.
+	 * @param ctx the parse tree
+	 */
+	void exitLSide(PjpLangParser.LSideContext ctx);
 	/**
 	 * Enter a parse tree produced by the {@code LogicalNot}
 	 * labeled alternative in {@link PjpLangParser#expression}.

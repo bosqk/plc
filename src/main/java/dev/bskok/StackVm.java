@@ -68,6 +68,17 @@ public class StackVm {
                 requireArgCount(parts, 2, lineNo, op);
                 yield Instruction.withValue(op, parts[1]);
             }
+            case "createarr" -> {
+                requireArgCount(parts, 2, lineNo, op);
+                yield Instruction.withValue(op, Integer.parseInt(parts[1]));
+            }
+            case "arrayload", "arraysave" -> {
+                requireArgCount(parts, 2, lineNo, op);
+                if (parts.length == 3) {
+                    yield Instruction.full(op, parts[1], Integer.parseInt(parts[2]));
+                }
+                yield Instruction.typed(op, parts[1]);
+            }
             case "mod", "concat", "and", "or", "not", "itof", "pop" -> Instruction.op(op);
             default -> throw new IllegalArgumentException("Unknown opcode at line " + lineNo + ": " + op);
         };
@@ -113,6 +124,27 @@ public class StackVm {
                 }
                 case "save" -> {
                     memory.put((String) inst.value(), stack.pop());
+                    pc++;
+                }
+                case "createarr" -> {
+                    int size = asInt(inst.value());
+                    stack.push(new Object[size]);
+                    pc++;
+                }
+                case "arrayload" -> {
+                    String id = inst.type();
+                    Object[] array = getArray(id);
+                    int index = inst.value() == null ? asInt(stack.pop()) : asInt(inst.value());
+                    stack.push(array[index]);
+                    pc++;
+                }
+                case "arraysave" -> {
+                    String id = inst.type();
+                    Object[] array = getArray(id);
+                    int index = inst.value() == null ? asInt(stack.pop()) : asInt(inst.value());
+                    Object value = stack.pop();
+                    array[index] = value;
+                    stack.push(value);
                     pc++;
                 }
                 case "itof" -> {
@@ -318,5 +350,12 @@ public class StackVm {
             default -> throw new IllegalStateException("Unsupported read type: " + type);
         };
     }
-}
 
+    private Object[] getArray(String id) {
+        Object value = memory.get(id);
+        if (!(value instanceof Object[] array)) {
+            throw new IllegalStateException("Variable '" + id + "' is not an array.");
+        }
+        return array;
+    }
+}

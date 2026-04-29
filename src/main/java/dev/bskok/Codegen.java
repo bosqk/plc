@@ -55,17 +55,28 @@ public class Codegen extends PjpLangBaseVisitor<LangType> {
     @Override
     public LangType visitDeclarationStatement(PjpLangParser.DeclarationStatementContext ctx) {
         LangType declaredType = parseDeclaredType(ctx.type().getText());
-        for (var idToken : ctx.idList().ID()) {
-            emitDefaultInit(idToken.getText(), declaredType);
+        for (var idToken : ctx.idList().idDecl()) {
+            String id = idToken.ID().getText();
+            if (idToken.INT() == null) {
+                emitDefaultInit(id, declaredType);
+            } else {
+                int size = Integer.parseInt(idToken.INT().getText());
+                emit(Instruction.withValue("createarr", size));
+                emit(Instruction.withValue("save", id));
+            }
         }
         return LangType.ERROR;
     }
 
     @Override
     public LangType visitReadStatement(PjpLangParser.ReadStatementContext ctx) {
-        for (var idToken : ctx.idList().ID()) {
-            String id = idToken.getText();
-            emit(Instruction.typed("read", typeCode(variableTypes.get(id))));
+        for (var idToken : ctx.idList().idDecl()) {
+            String id = idToken.ID().getText();
+            LangType type = variableTypes.get(id);
+            if (isArrayType(type)) {
+                throw new IllegalArgumentException("Cannot read into array variable: " + id);
+            }
+            emit(Instruction.typed("read", typeCode(type)));
             emit(Instruction.withValue("save", id));
         }
         return LangType.ERROR;
@@ -133,18 +144,34 @@ public class Codegen extends PjpLangBaseVisitor<LangType> {
 
     @Override
     public LangType visitAssignment(PjpLangParser.AssignmentContext ctx) {
-        String id = ctx.ID().getText();
+        var lSide = ctx.lSide();
+        String id = lSide.ID().getText();
         LangType target = variableTypes.get(id);
-        LangType source = visit(ctx.expression());
 
-        if (target == LangType.FLOAT && source == LangType.INT) {
+        if (lSide.expression() == null) {
+            LangType source = visit(ctx.expression());
+            if (target == LangType.FLOAT && source == LangType.INT) {
+                emit(Instruction.op("itof"));
+            }
+            emit(Instruction.withValue("save", id));
+            emit(Instruction.withValue("load", id));
+            return target;
+        }
+
+        Integer literalIndex = extractLiteralIndex(lSide.expression());
+        LangType baseType = toBaseType(target);
+        LangType source = visit(ctx.expression());
+        if (baseType == LangType.FLOAT && source == LangType.INT) {
             emit(Instruction.op("itof"));
         }
 
-        emit(Instruction.withValue("save", id));
-        // Assignment is an expression, so leave assigned value on stack.
-        emit(Instruction.withValue("load", id));
-        return target;
+        if (literalIndex != null) {
+            emit(Instruction.full("arraysave", id, literalIndex));
+        } else {
+            visit(lSide.expression());
+            emit(Instruction.typed("arraysave", id));
+        }
+        return baseType;
     }
 
     @Override
@@ -272,9 +299,23 @@ public class Codegen extends PjpLangBaseVisitor<LangType> {
 
     @Override
     public LangType visitVariableExpr(PjpLangParser.VariableExprContext ctx) {
-        String id = ctx.ID().getText();
-        emit(Instruction.withValue("load", id));
-        return variableTypes.get(id);
+        var lSide = ctx.lSide();
+        String id = lSide.ID().getText();
+        LangType type = variableTypes.get(id);
+
+        if (lSide.expression() == null) {
+            emit(Instruction.withValue("load", id));
+            return type;
+        }
+
+        Integer literalIndex = extractLiteralIndex(lSide.expression());
+        if (literalIndex != null) {
+            emit(Instruction.full("arrayload", id, literalIndex));
+        } else {
+            visit(lSide.expression());
+            emit(Instruction.typed("arrayload", id));
+        }
+        return toBaseType(type);
     }
 
     @Override
@@ -305,7 +346,8 @@ public class Codegen extends PjpLangBaseVisitor<LangType> {
 
     private LangType inferExpressionType(PjpLangParser.ExpressionContext ctx) {
         if (ctx instanceof PjpLangParser.AssignmentContext a) {
-            return variableTypes.get(a.ID().getText());
+            LangType t = variableTypes.get(a.lSide().ID().getText());
+            return a.lSide().expression() == null ? t : toBaseType(t);
         }
         if (ctx instanceof PjpLangParser.LogicalOrContext || ctx instanceof PjpLangParser.LogicalAndContext
             || ctx instanceof PjpLangParser.LogicalNotContext || ctx instanceof PjpLangParser.RelationshipContext
@@ -313,7 +355,8 @@ public class Codegen extends PjpLangBaseVisitor<LangType> {
             return LangType.BOOL;
         }
         if (ctx instanceof PjpLangParser.VariableExprContext v) {
-            return variableTypes.get(v.ID().getText());
+            LangType t = variableTypes.get(v.lSide().ID().getText());
+            return v.lSide().expression() == null ? t : toBaseType(t);
         }
         if (ctx instanceof PjpLangParser.ParenthesesContext p) {
             return inferExpressionType(p.expression());
@@ -373,5 +416,26 @@ public class Codegen extends PjpLangBaseVisitor<LangType> {
             }
         }
         emit(Instruction.withValue("save", id));
+    }
+
+    private Integer extractLiteralIndex(PjpLangParser.ExpressionContext ctx) {
+        if (ctx instanceof PjpLangParser.LiteralExprContext lit && lit.literal().INT() != null) {
+            return Integer.parseInt(lit.literal().INT().getText());
+        }
+        return null;
+    }
+
+    private boolean isArrayType(LangType type) {
+        return type == LangType.INT_ARR || type == LangType.FLOAT_ARR || type == LangType.BOOL_ARR || type == LangType.STRING_ARR;
+    }
+
+    private LangType toBaseType(LangType type) {
+        return switch (type) {
+            case INT_ARR -> LangType.INT;
+            case FLOAT_ARR -> LangType.FLOAT;
+            case BOOL_ARR -> LangType.BOOL;
+            case STRING_ARR -> LangType.STRING;
+            default -> type;
+        };
     }
 }

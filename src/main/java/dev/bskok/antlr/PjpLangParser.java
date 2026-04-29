@@ -19,35 +19,36 @@ public class PjpLangParser extends Parser {
 	public static final int
 		T__0=1, T__1=2, T__2=3, T__3=4, T__4=5, T__5=6, T__6=7, T__7=8, T__8=9, 
 		T__9=10, T__10=11, T__11=12, T__12=13, T__13=14, T__14=15, T__15=16, T__16=17, 
-		T__17=18, T__18=19, T__19=20, T__20=21, T__21=22, T__22=23, T__23=24, 
-		IF=25, ELSE=26, WHILE=27, READ=28, WRITE=29, FLOAT=30, INT=31, BOOL=32, 
-		STRING=33, ID=34, COMMENT=35, WS=36;
+		T__17=18, T__18=19, T__19=20, T__20=21, T__21=22, IF=23, ELSE=24, WHILE=25, 
+		READ=26, WRITE=27, INT_T=28, FLOAT_T=29, BOOL_T=30, STRING_T=31, FLOAT=32, 
+		INT=33, BOOL=34, STRING=35, ID=36, COMMENT=37, WS=38;
 	public static final int
 		RULE_program = 0, RULE_statement = 1, RULE_type = 2, RULE_idList = 3, 
-		RULE_expressionList = 4, RULE_expression = 5, RULE_literal = 6;
+		RULE_idDecl = 4, RULE_expressionList = 5, RULE_lSide = 6, RULE_expression = 7, 
+		RULE_literal = 8;
 	private static String[] makeRuleNames() {
 		return new String[] {
-			"program", "statement", "type", "idList", "expressionList", "expression", 
-			"literal"
+			"program", "statement", "type", "idList", "idDecl", "expressionList", 
+			"lSide", "expression", "literal"
 		};
 	}
 	public static final String[] ruleNames = makeRuleNames();
 
 	private static String[] makeLiteralNames() {
 		return new String[] {
-			null, "';'", "'{'", "'}'", "'('", "')'", "'int'", "'float'", "'bool'", 
-			"'string'", "','", "'-'", "'!'", "'*'", "'/'", "'%'", "'+'", "'.'", "'>'", 
-			"'<'", "'!='", "'=='", "'&&'", "'||'", "'='", "'if'", "'else'", "'while'", 
-			"'read'", "'write'"
+			null, "';'", "'{'", "'}'", "'('", "')'", "','", "'['", "']'", "'-'", 
+			"'!'", "'*'", "'/'", "'%'", "'+'", "'.'", "'>'", "'<'", "'!='", "'=='", 
+			"'&&'", "'||'", "'='", "'if'", "'else'", "'while'", "'read'", "'write'", 
+			"'int'", "'float'", "'bool'", "'string'"
 		};
 	}
 	private static final String[] _LITERAL_NAMES = makeLiteralNames();
 	private static String[] makeSymbolicNames() {
 		return new String[] {
 			null, null, null, null, null, null, null, null, null, null, null, null, 
-			null, null, null, null, null, null, null, null, null, null, null, null, 
-			null, "IF", "ELSE", "WHILE", "READ", "WRITE", "FLOAT", "INT", "BOOL", 
-			"STRING", "ID", "COMMENT", "WS"
+			null, null, null, null, null, null, null, null, null, null, null, "IF", 
+			"ELSE", "WHILE", "READ", "WRITE", "INT_T", "FLOAT_T", "BOOL_T", "STRING_T", 
+			"FLOAT", "INT", "BOOL", "STRING", "ID", "COMMENT", "WS"
 		};
 	}
 	private static final String[] _SYMBOLIC_NAMES = makeSymbolicNames();
@@ -136,21 +137,21 @@ public class PjpLangParser extends Parser {
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(17);
+			setState(21);
 			_errHandler.sync(this);
 			_la = _input.LA(1);
-			while ((((_la) & ~0x3f) == 0 && ((1L << _la) & 34259082198L) != 0)) {
+			while ((((_la) & ~0x3f) == 0 && ((1L << _la) & 137413789206L) != 0)) {
 				{
 				{
-				setState(14);
+				setState(18);
 				statement();
 				}
 				}
-				setState(19);
+				setState(23);
 				_errHandler.sync(this);
 				_la = _input.LA(1);
 			}
-			setState(20);
+			setState(24);
 			match(EOF);
 			}
 		}
@@ -360,35 +361,35 @@ public class PjpLangParser extends Parser {
 		enterRule(_localctx, 2, RULE_statement);
 		int _la;
 		try {
-			setState(61);
+			setState(65);
 			_errHandler.sync(this);
 			switch (_input.LA(1)) {
 			case T__0:
 				_localctx = new EmptyStatementContext(_localctx);
 				enterOuterAlt(_localctx, 1);
 				{
-				setState(22);
+				setState(26);
 				match(T__0);
 				}
 				break;
-			case T__5:
-			case T__6:
-			case T__7:
-			case T__8:
+			case INT_T:
+			case FLOAT_T:
+			case BOOL_T:
+			case STRING_T:
 				_localctx = new DeclarationStatementContext(_localctx);
 				enterOuterAlt(_localctx, 2);
 				{
-				setState(23);
+				setState(27);
 				type();
-				setState(24);
+				setState(28);
 				idList();
-				setState(25);
+				setState(29);
 				match(T__0);
 				}
 				break;
 			case T__3:
-			case T__10:
-			case T__11:
+			case T__8:
+			case T__9:
 			case FLOAT:
 			case INT:
 			case BOOL:
@@ -397,9 +398,9 @@ public class PjpLangParser extends Parser {
 				_localctx = new ExpressionStatmentContext(_localctx);
 				enterOuterAlt(_localctx, 3);
 				{
-				setState(27);
+				setState(31);
 				expression(0);
-				setState(28);
+				setState(32);
 				match(T__0);
 				}
 				break;
@@ -407,11 +408,11 @@ public class PjpLangParser extends Parser {
 				_localctx = new ReadStatementContext(_localctx);
 				enterOuterAlt(_localctx, 4);
 				{
-				setState(30);
+				setState(34);
 				match(READ);
-				setState(31);
+				setState(35);
 				idList();
-				setState(32);
+				setState(36);
 				match(T__0);
 				}
 				break;
@@ -419,11 +420,11 @@ public class PjpLangParser extends Parser {
 				_localctx = new WriteStatementContext(_localctx);
 				enterOuterAlt(_localctx, 5);
 				{
-				setState(34);
+				setState(38);
 				match(WRITE);
-				setState(35);
+				setState(39);
 				expressionList();
-				setState(36);
+				setState(40);
 				match(T__0);
 				}
 				break;
@@ -431,23 +432,23 @@ public class PjpLangParser extends Parser {
 				_localctx = new BlockStatementContext(_localctx);
 				enterOuterAlt(_localctx, 6);
 				{
-				setState(38);
-				match(T__1);
 				setState(42);
+				match(T__1);
+				setState(46);
 				_errHandler.sync(this);
 				_la = _input.LA(1);
-				while ((((_la) & ~0x3f) == 0 && ((1L << _la) & 34259082198L) != 0)) {
+				while ((((_la) & ~0x3f) == 0 && ((1L << _la) & 137413789206L) != 0)) {
 					{
 					{
-					setState(39);
+					setState(43);
 					statement();
 					}
 					}
-					setState(44);
+					setState(48);
 					_errHandler.sync(this);
 					_la = _input.LA(1);
 				}
-				setState(45);
+				setState(49);
 				match(T__2);
 				}
 				break;
@@ -455,24 +456,24 @@ public class PjpLangParser extends Parser {
 				_localctx = new IfStatementContext(_localctx);
 				enterOuterAlt(_localctx, 7);
 				{
-				setState(46);
-				match(IF);
-				setState(47);
-				match(T__3);
-				setState(48);
-				expression(0);
-				setState(49);
-				match(T__4);
 				setState(50);
-				statement();
+				match(IF);
+				setState(51);
+				match(T__3);
+				setState(52);
+				expression(0);
 				setState(53);
+				match(T__4);
+				setState(54);
+				statement();
+				setState(57);
 				_errHandler.sync(this);
 				switch ( getInterpreter().adaptivePredict(_input,2,_ctx) ) {
 				case 1:
 					{
-					setState(51);
+					setState(55);
 					match(ELSE);
-					setState(52);
+					setState(56);
 					statement();
 					}
 					break;
@@ -483,15 +484,15 @@ public class PjpLangParser extends Parser {
 				_localctx = new WhileStatementContext(_localctx);
 				enterOuterAlt(_localctx, 8);
 				{
-				setState(55);
-				match(WHILE);
-				setState(56);
-				match(T__3);
-				setState(57);
-				expression(0);
-				setState(58);
-				match(T__4);
 				setState(59);
+				match(WHILE);
+				setState(60);
+				match(T__3);
+				setState(61);
+				expression(0);
+				setState(62);
+				match(T__4);
+				setState(63);
 				statement();
 				}
 				break;
@@ -512,6 +513,10 @@ public class PjpLangParser extends Parser {
 
 	@SuppressWarnings("CheckReturnValue")
 	public static class TypeContext extends ParserRuleContext {
+		public TerminalNode INT_T() { return getToken(PjpLangParser.INT_T, 0); }
+		public TerminalNode FLOAT_T() { return getToken(PjpLangParser.FLOAT_T, 0); }
+		public TerminalNode BOOL_T() { return getToken(PjpLangParser.BOOL_T, 0); }
+		public TerminalNode STRING_T() { return getToken(PjpLangParser.STRING_T, 0); }
 		public TypeContext(ParserRuleContext parent, int invokingState) {
 			super(parent, invokingState);
 		}
@@ -538,9 +543,9 @@ public class PjpLangParser extends Parser {
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(63);
+			setState(67);
 			_la = _input.LA(1);
-			if ( !((((_la) & ~0x3f) == 0 && ((1L << _la) & 960L) != 0)) ) {
+			if ( !((((_la) & ~0x3f) == 0 && ((1L << _la) & 4026531840L) != 0)) ) {
 			_errHandler.recoverInline(this);
 			}
 			else {
@@ -563,9 +568,11 @@ public class PjpLangParser extends Parser {
 
 	@SuppressWarnings("CheckReturnValue")
 	public static class IdListContext extends ParserRuleContext {
-		public List<TerminalNode> ID() { return getTokens(PjpLangParser.ID); }
-		public TerminalNode ID(int i) {
-			return getToken(PjpLangParser.ID, i);
+		public List<IdDeclContext> idDecl() {
+			return getRuleContexts(IdDeclContext.class);
+		}
+		public IdDeclContext idDecl(int i) {
+			return getRuleContext(IdDeclContext.class,i);
 		}
 		public IdListContext(ParserRuleContext parent, int invokingState) {
 			super(parent, invokingState);
@@ -593,24 +600,87 @@ public class PjpLangParser extends Parser {
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(65);
-			match(ID);
-			setState(70);
+			setState(69);
+			idDecl();
+			setState(74);
 			_errHandler.sync(this);
 			_la = _input.LA(1);
-			while (_la==T__9) {
+			while (_la==T__5) {
 				{
 				{
-				setState(66);
-				match(T__9);
-				setState(67);
-				match(ID);
+				setState(70);
+				match(T__5);
+				setState(71);
+				idDecl();
 				}
 				}
-				setState(72);
+				setState(76);
 				_errHandler.sync(this);
 				_la = _input.LA(1);
 			}
+			}
+		}
+		catch (RecognitionException re) {
+			_localctx.exception = re;
+			_errHandler.reportError(this, re);
+			_errHandler.recover(this, re);
+		}
+		finally {
+			exitRule();
+		}
+		return _localctx;
+	}
+
+	@SuppressWarnings("CheckReturnValue")
+	public static class IdDeclContext extends ParserRuleContext {
+		public TerminalNode ID() { return getToken(PjpLangParser.ID, 0); }
+		public TerminalNode INT() { return getToken(PjpLangParser.INT, 0); }
+		public IdDeclContext(ParserRuleContext parent, int invokingState) {
+			super(parent, invokingState);
+		}
+		@Override public int getRuleIndex() { return RULE_idDecl; }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PjpLangListener ) ((PjpLangListener)listener).enterIdDecl(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PjpLangListener ) ((PjpLangListener)listener).exitIdDecl(this);
+		}
+		@Override
+		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
+			if ( visitor instanceof PjpLangVisitor ) return ((PjpLangVisitor<? extends T>)visitor).visitIdDecl(this);
+			else return visitor.visitChildren(this);
+		}
+	}
+
+	public final IdDeclContext idDecl() throws RecognitionException {
+		IdDeclContext _localctx = new IdDeclContext(_ctx, getState());
+		enterRule(_localctx, 8, RULE_idDecl);
+		try {
+			setState(82);
+			_errHandler.sync(this);
+			switch ( getInterpreter().adaptivePredict(_input,5,_ctx) ) {
+			case 1:
+				enterOuterAlt(_localctx, 1);
+				{
+				setState(77);
+				match(ID);
+				}
+				break;
+			case 2:
+				enterOuterAlt(_localctx, 2);
+				{
+				setState(78);
+				match(ID);
+				setState(79);
+				match(T__6);
+				setState(80);
+				match(INT);
+				setState(81);
+				match(T__7);
+				}
+				break;
 			}
 		}
 		catch (RecognitionException re) {
@@ -653,29 +723,94 @@ public class PjpLangParser extends Parser {
 
 	public final ExpressionListContext expressionList() throws RecognitionException {
 		ExpressionListContext _localctx = new ExpressionListContext(_ctx, getState());
-		enterRule(_localctx, 8, RULE_expressionList);
+		enterRule(_localctx, 10, RULE_expressionList);
 		int _la;
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(73);
+			setState(84);
 			expression(0);
-			setState(78);
+			setState(89);
 			_errHandler.sync(this);
 			_la = _input.LA(1);
-			while (_la==T__9) {
+			while (_la==T__5) {
 				{
 				{
-				setState(74);
-				match(T__9);
-				setState(75);
+				setState(85);
+				match(T__5);
+				setState(86);
 				expression(0);
 				}
 				}
-				setState(80);
+				setState(91);
 				_errHandler.sync(this);
 				_la = _input.LA(1);
 			}
+			}
+		}
+		catch (RecognitionException re) {
+			_localctx.exception = re;
+			_errHandler.reportError(this, re);
+			_errHandler.recover(this, re);
+		}
+		finally {
+			exitRule();
+		}
+		return _localctx;
+	}
+
+	@SuppressWarnings("CheckReturnValue")
+	public static class LSideContext extends ParserRuleContext {
+		public TerminalNode ID() { return getToken(PjpLangParser.ID, 0); }
+		public ExpressionContext expression() {
+			return getRuleContext(ExpressionContext.class,0);
+		}
+		public LSideContext(ParserRuleContext parent, int invokingState) {
+			super(parent, invokingState);
+		}
+		@Override public int getRuleIndex() { return RULE_lSide; }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PjpLangListener ) ((PjpLangListener)listener).enterLSide(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PjpLangListener ) ((PjpLangListener)listener).exitLSide(this);
+		}
+		@Override
+		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
+			if ( visitor instanceof PjpLangVisitor ) return ((PjpLangVisitor<? extends T>)visitor).visitLSide(this);
+			else return visitor.visitChildren(this);
+		}
+	}
+
+	public final LSideContext lSide() throws RecognitionException {
+		LSideContext _localctx = new LSideContext(_ctx, getState());
+		enterRule(_localctx, 12, RULE_lSide);
+		try {
+			setState(98);
+			_errHandler.sync(this);
+			switch ( getInterpreter().adaptivePredict(_input,7,_ctx) ) {
+			case 1:
+				enterOuterAlt(_localctx, 1);
+				{
+				setState(92);
+				match(ID);
+				}
+				break;
+			case 2:
+				enterOuterAlt(_localctx, 2);
+				{
+				setState(93);
+				match(ID);
+				setState(94);
+				match(T__6);
+				setState(95);
+				expression(0);
+				setState(96);
+				match(T__7);
+				}
+				break;
 			}
 		}
 		catch (RecognitionException re) {
@@ -723,7 +858,9 @@ public class PjpLangParser extends Parser {
 	}
 	@SuppressWarnings("CheckReturnValue")
 	public static class AssignmentContext extends ExpressionContext {
-		public TerminalNode ID() { return getToken(PjpLangParser.ID, 0); }
+		public LSideContext lSide() {
+			return getRuleContext(LSideContext.class,0);
+		}
 		public ExpressionContext expression() {
 			return getRuleContext(ExpressionContext.class,0);
 		}
@@ -856,7 +993,9 @@ public class PjpLangParser extends Parser {
 	}
 	@SuppressWarnings("CheckReturnValue")
 	public static class VariableExprContext extends ExpressionContext {
-		public TerminalNode ID() { return getToken(PjpLangParser.ID, 0); }
+		public LSideContext lSide() {
+			return getRuleContext(LSideContext.class,0);
+		}
 		public VariableExprContext(ExpressionContext ctx) { copyFrom(ctx); }
 		@Override
 		public void enterRule(ParseTreeListener listener) {
@@ -968,25 +1107,25 @@ public class PjpLangParser extends Parser {
 		int _parentState = getState();
 		ExpressionContext _localctx = new ExpressionContext(_ctx, _parentState);
 		ExpressionContext _prevctx = _localctx;
-		int _startState = 10;
-		enterRecursionRule(_localctx, 10, RULE_expression, _p);
+		int _startState = 14;
+		enterRecursionRule(_localctx, 14, RULE_expression, _p);
 		int _la;
 		try {
 			int _alt;
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(95);
+			setState(115);
 			_errHandler.sync(this);
-			switch ( getInterpreter().adaptivePredict(_input,6,_ctx) ) {
+			switch ( getInterpreter().adaptivePredict(_input,8,_ctx) ) {
 			case 1:
 				{
 				_localctx = new UnaryminusContext(_localctx);
 				_ctx = _localctx;
 				_prevctx = _localctx;
 
-				setState(82);
-				match(T__10);
-				setState(83);
+				setState(101);
+				match(T__8);
+				setState(102);
 				expression(12);
 				}
 				break;
@@ -995,9 +1134,9 @@ public class PjpLangParser extends Parser {
 				_localctx = new LogicalNotContext(_localctx);
 				_ctx = _localctx;
 				_prevctx = _localctx;
-				setState(84);
-				match(T__11);
-				setState(85);
+				setState(103);
+				match(T__9);
+				setState(104);
 				expression(11);
 				}
 				break;
@@ -1006,11 +1145,11 @@ public class PjpLangParser extends Parser {
 				_localctx = new AssignmentContext(_localctx);
 				_ctx = _localctx;
 				_prevctx = _localctx;
-				setState(86);
-				match(ID);
-				setState(87);
-				match(T__23);
-				setState(88);
+				setState(105);
+				lSide();
+				setState(106);
+				match(T__21);
+				setState(107);
 				expression(4);
 				}
 				break;
@@ -1019,11 +1158,11 @@ public class PjpLangParser extends Parser {
 				_localctx = new ParenthesesContext(_localctx);
 				_ctx = _localctx;
 				_prevctx = _localctx;
-				setState(89);
+				setState(109);
 				match(T__3);
-				setState(90);
+				setState(110);
 				expression(0);
-				setState(91);
+				setState(111);
 				match(T__4);
 				}
 				break;
@@ -1032,7 +1171,7 @@ public class PjpLangParser extends Parser {
 				_localctx = new LiteralExprContext(_localctx);
 				_ctx = _localctx;
 				_prevctx = _localctx;
-				setState(93);
+				setState(113);
 				literal();
 				}
 				break;
@@ -1041,32 +1180,32 @@ public class PjpLangParser extends Parser {
 				_localctx = new VariableExprContext(_localctx);
 				_ctx = _localctx;
 				_prevctx = _localctx;
-				setState(94);
-				match(ID);
+				setState(114);
+				lSide();
 				}
 				break;
 			}
 			_ctx.stop = _input.LT(-1);
-			setState(117);
+			setState(137);
 			_errHandler.sync(this);
-			_alt = getInterpreter().adaptivePredict(_input,8,_ctx);
+			_alt = getInterpreter().adaptivePredict(_input,10,_ctx);
 			while ( _alt!=2 && _alt!=org.antlr.v4.runtime.atn.ATN.INVALID_ALT_NUMBER ) {
 				if ( _alt==1 ) {
 					if ( _parseListeners!=null ) triggerExitRuleEvent();
 					_prevctx = _localctx;
 					{
-					setState(115);
+					setState(135);
 					_errHandler.sync(this);
-					switch ( getInterpreter().adaptivePredict(_input,7,_ctx) ) {
+					switch ( getInterpreter().adaptivePredict(_input,9,_ctx) ) {
 					case 1:
 						{
 						_localctx = new MulDivOpContext(new ExpressionContext(_parentctx, _parentState));
 						pushNewRecursionContext(_localctx, _startState, RULE_expression);
-						setState(97);
+						setState(117);
 						if (!(precpred(_ctx, 10))) throw new FailedPredicateException(this, "precpred(_ctx, 10)");
-						setState(98);
+						setState(118);
 						_la = _input.LA(1);
-						if ( !((((_la) & ~0x3f) == 0 && ((1L << _la) & 57344L) != 0)) ) {
+						if ( !((((_la) & ~0x3f) == 0 && ((1L << _la) & 14336L) != 0)) ) {
 						_errHandler.recoverInline(this);
 						}
 						else {
@@ -1074,7 +1213,7 @@ public class PjpLangParser extends Parser {
 							_errHandler.reportMatch(this);
 							consume();
 						}
-						setState(99);
+						setState(119);
 						expression(11);
 						}
 						break;
@@ -1082,11 +1221,11 @@ public class PjpLangParser extends Parser {
 						{
 						_localctx = new BinaryOpContext(new ExpressionContext(_parentctx, _parentState));
 						pushNewRecursionContext(_localctx, _startState, RULE_expression);
-						setState(100);
+						setState(120);
 						if (!(precpred(_ctx, 9))) throw new FailedPredicateException(this, "precpred(_ctx, 9)");
-						setState(101);
+						setState(121);
 						_la = _input.LA(1);
-						if ( !((((_la) & ~0x3f) == 0 && ((1L << _la) & 198656L) != 0)) ) {
+						if ( !((((_la) & ~0x3f) == 0 && ((1L << _la) & 49664L) != 0)) ) {
 						_errHandler.recoverInline(this);
 						}
 						else {
@@ -1094,7 +1233,7 @@ public class PjpLangParser extends Parser {
 							_errHandler.reportMatch(this);
 							consume();
 						}
-						setState(102);
+						setState(122);
 						expression(10);
 						}
 						break;
@@ -1102,9 +1241,29 @@ public class PjpLangParser extends Parser {
 						{
 						_localctx = new RelationshipContext(new ExpressionContext(_parentctx, _parentState));
 						pushNewRecursionContext(_localctx, _startState, RULE_expression);
-						setState(103);
+						setState(123);
 						if (!(precpred(_ctx, 8))) throw new FailedPredicateException(this, "precpred(_ctx, 8)");
-						setState(104);
+						setState(124);
+						_la = _input.LA(1);
+						if ( !(_la==T__15 || _la==T__16) ) {
+						_errHandler.recoverInline(this);
+						}
+						else {
+							if ( _input.LA(1)==Token.EOF ) matchedEOF = true;
+							_errHandler.reportMatch(this);
+							consume();
+						}
+						setState(125);
+						expression(9);
+						}
+						break;
+					case 4:
+						{
+						_localctx = new ComparisonContext(new ExpressionContext(_parentctx, _parentState));
+						pushNewRecursionContext(_localctx, _startState, RULE_expression);
+						setState(126);
+						if (!(precpred(_ctx, 7))) throw new FailedPredicateException(this, "precpred(_ctx, 7)");
+						setState(127);
 						_la = _input.LA(1);
 						if ( !(_la==T__17 || _la==T__18) ) {
 						_errHandler.recoverInline(this);
@@ -1114,27 +1273,7 @@ public class PjpLangParser extends Parser {
 							_errHandler.reportMatch(this);
 							consume();
 						}
-						setState(105);
-						expression(9);
-						}
-						break;
-					case 4:
-						{
-						_localctx = new ComparisonContext(new ExpressionContext(_parentctx, _parentState));
-						pushNewRecursionContext(_localctx, _startState, RULE_expression);
-						setState(106);
-						if (!(precpred(_ctx, 7))) throw new FailedPredicateException(this, "precpred(_ctx, 7)");
-						setState(107);
-						_la = _input.LA(1);
-						if ( !(_la==T__19 || _la==T__20) ) {
-						_errHandler.recoverInline(this);
-						}
-						else {
-							if ( _input.LA(1)==Token.EOF ) matchedEOF = true;
-							_errHandler.reportMatch(this);
-							consume();
-						}
-						setState(108);
+						setState(128);
 						expression(8);
 						}
 						break;
@@ -1142,11 +1281,11 @@ public class PjpLangParser extends Parser {
 						{
 						_localctx = new LogicalAndContext(new ExpressionContext(_parentctx, _parentState));
 						pushNewRecursionContext(_localctx, _startState, RULE_expression);
-						setState(109);
+						setState(129);
 						if (!(precpred(_ctx, 6))) throw new FailedPredicateException(this, "precpred(_ctx, 6)");
-						setState(110);
-						match(T__21);
-						setState(111);
+						setState(130);
+						match(T__19);
+						setState(131);
 						expression(7);
 						}
 						break;
@@ -1154,20 +1293,20 @@ public class PjpLangParser extends Parser {
 						{
 						_localctx = new LogicalOrContext(new ExpressionContext(_parentctx, _parentState));
 						pushNewRecursionContext(_localctx, _startState, RULE_expression);
-						setState(112);
+						setState(132);
 						if (!(precpred(_ctx, 5))) throw new FailedPredicateException(this, "precpred(_ctx, 5)");
-						setState(113);
-						match(T__22);
-						setState(114);
+						setState(133);
+						match(T__20);
+						setState(134);
 						expression(6);
 						}
 						break;
 					}
 					} 
 				}
-				setState(119);
+				setState(139);
 				_errHandler.sync(this);
-				_alt = getInterpreter().adaptivePredict(_input,8,_ctx);
+				_alt = getInterpreter().adaptivePredict(_input,10,_ctx);
 			}
 			}
 		}
@@ -1209,14 +1348,14 @@ public class PjpLangParser extends Parser {
 
 	public final LiteralContext literal() throws RecognitionException {
 		LiteralContext _localctx = new LiteralContext(_ctx, getState());
-		enterRule(_localctx, 12, RULE_literal);
+		enterRule(_localctx, 16, RULE_literal);
 		int _la;
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(120);
+			setState(140);
 			_la = _input.LA(1);
-			if ( !((((_la) & ~0x3f) == 0 && ((1L << _la) & 16106127360L) != 0)) ) {
+			if ( !((((_la) & ~0x3f) == 0 && ((1L << _la) & 64424509440L) != 0)) ) {
 			_errHandler.recoverInline(this);
 			}
 			else {
@@ -1239,7 +1378,7 @@ public class PjpLangParser extends Parser {
 
 	public boolean sempred(RuleContext _localctx, int ruleIndex, int predIndex) {
 		switch (ruleIndex) {
-		case 5:
+		case 7:
 			return expression_sempred((ExpressionContext)_localctx, predIndex);
 		}
 		return true;
@@ -1263,81 +1402,95 @@ public class PjpLangParser extends Parser {
 	}
 
 	public static final String _serializedATN =
-		"\u0004\u0001${\u0002\u0000\u0007\u0000\u0002\u0001\u0007\u0001\u0002\u0002"+
-		"\u0007\u0002\u0002\u0003\u0007\u0003\u0002\u0004\u0007\u0004\u0002\u0005"+
-		"\u0007\u0005\u0002\u0006\u0007\u0006\u0001\u0000\u0005\u0000\u0010\b\u0000"+
-		"\n\u0000\f\u0000\u0013\t\u0000\u0001\u0000\u0001\u0000\u0001\u0001\u0001"+
+		"\u0004\u0001&\u008f\u0002\u0000\u0007\u0000\u0002\u0001\u0007\u0001\u0002"+
+		"\u0002\u0007\u0002\u0002\u0003\u0007\u0003\u0002\u0004\u0007\u0004\u0002"+
+		"\u0005\u0007\u0005\u0002\u0006\u0007\u0006\u0002\u0007\u0007\u0007\u0002"+
+		"\b\u0007\b\u0001\u0000\u0005\u0000\u0014\b\u0000\n\u0000\f\u0000\u0017"+
+		"\t\u0000\u0001\u0000\u0001\u0000\u0001\u0001\u0001\u0001\u0001\u0001\u0001"+
 		"\u0001\u0001\u0001\u0001\u0001\u0001\u0001\u0001\u0001\u0001\u0001\u0001"+
 		"\u0001\u0001\u0001\u0001\u0001\u0001\u0001\u0001\u0001\u0001\u0001\u0001"+
-		"\u0001\u0001\u0001\u0001\u0001\u0001\u0001\u0001\u0001\u0005\u0001)\b"+
-		"\u0001\n\u0001\f\u0001,\t\u0001\u0001\u0001\u0001\u0001\u0001\u0001\u0001"+
-		"\u0001\u0001\u0001\u0001\u0001\u0001\u0001\u0001\u0001\u0003\u00016\b"+
+		"\u0001\u0001\u0001\u0001\u0001\u0005\u0001-\b\u0001\n\u0001\f\u00010\t"+
 		"\u0001\u0001\u0001\u0001\u0001\u0001\u0001\u0001\u0001\u0001\u0001\u0001"+
-		"\u0001\u0003\u0001>\b\u0001\u0001\u0002\u0001\u0002\u0001\u0003\u0001"+
-		"\u0003\u0001\u0003\u0005\u0003E\b\u0003\n\u0003\f\u0003H\t\u0003\u0001"+
-		"\u0004\u0001\u0004\u0001\u0004\u0005\u0004M\b\u0004\n\u0004\f\u0004P\t"+
-		"\u0004\u0001\u0005\u0001\u0005\u0001\u0005\u0001\u0005\u0001\u0005\u0001"+
-		"\u0005\u0001\u0005\u0001\u0005\u0001\u0005\u0001\u0005\u0001\u0005\u0001"+
-		"\u0005\u0001\u0005\u0001\u0005\u0003\u0005`\b\u0005\u0001\u0005\u0001"+
-		"\u0005\u0001\u0005\u0001\u0005\u0001\u0005\u0001\u0005\u0001\u0005\u0001"+
-		"\u0005\u0001\u0005\u0001\u0005\u0001\u0005\u0001\u0005\u0001\u0005\u0001"+
-		"\u0005\u0001\u0005\u0001\u0005\u0001\u0005\u0001\u0005\u0005\u0005t\b"+
-		"\u0005\n\u0005\f\u0005w\t\u0005\u0001\u0006\u0001\u0006\u0001\u0006\u0000"+
-		"\u0001\n\u0007\u0000\u0002\u0004\u0006\b\n\f\u0000\u0006\u0001\u0000\u0006"+
-		"\t\u0001\u0000\r\u000f\u0002\u0000\u000b\u000b\u0010\u0011\u0001\u0000"+
-		"\u0012\u0013\u0001\u0000\u0014\u0015\u0001\u0000\u001e!\u008a\u0000\u0011"+
-		"\u0001\u0000\u0000\u0000\u0002=\u0001\u0000\u0000\u0000\u0004?\u0001\u0000"+
-		"\u0000\u0000\u0006A\u0001\u0000\u0000\u0000\bI\u0001\u0000\u0000\u0000"+
-		"\n_\u0001\u0000\u0000\u0000\fx\u0001\u0000\u0000\u0000\u000e\u0010\u0003"+
-		"\u0002\u0001\u0000\u000f\u000e\u0001\u0000\u0000\u0000\u0010\u0013\u0001"+
-		"\u0000\u0000\u0000\u0011\u000f\u0001\u0000\u0000\u0000\u0011\u0012\u0001"+
-		"\u0000\u0000\u0000\u0012\u0014\u0001\u0000\u0000\u0000\u0013\u0011\u0001"+
-		"\u0000\u0000\u0000\u0014\u0015\u0005\u0000\u0000\u0001\u0015\u0001\u0001"+
-		"\u0000\u0000\u0000\u0016>\u0005\u0001\u0000\u0000\u0017\u0018\u0003\u0004"+
-		"\u0002\u0000\u0018\u0019\u0003\u0006\u0003\u0000\u0019\u001a\u0005\u0001"+
-		"\u0000\u0000\u001a>\u0001\u0000\u0000\u0000\u001b\u001c\u0003\n\u0005"+
-		"\u0000\u001c\u001d\u0005\u0001\u0000\u0000\u001d>\u0001\u0000\u0000\u0000"+
-		"\u001e\u001f\u0005\u001c\u0000\u0000\u001f \u0003\u0006\u0003\u0000 !"+
-		"\u0005\u0001\u0000\u0000!>\u0001\u0000\u0000\u0000\"#\u0005\u001d\u0000"+
-		"\u0000#$\u0003\b\u0004\u0000$%\u0005\u0001\u0000\u0000%>\u0001\u0000\u0000"+
-		"\u0000&*\u0005\u0002\u0000\u0000\')\u0003\u0002\u0001\u0000(\'\u0001\u0000"+
-		"\u0000\u0000),\u0001\u0000\u0000\u0000*(\u0001\u0000\u0000\u0000*+\u0001"+
-		"\u0000\u0000\u0000+-\u0001\u0000\u0000\u0000,*\u0001\u0000\u0000\u0000"+
-		"->\u0005\u0003\u0000\u0000./\u0005\u0019\u0000\u0000/0\u0005\u0004\u0000"+
-		"\u000001\u0003\n\u0005\u000012\u0005\u0005\u0000\u000025\u0003\u0002\u0001"+
-		"\u000034\u0005\u001a\u0000\u000046\u0003\u0002\u0001\u000053\u0001\u0000"+
-		"\u0000\u000056\u0001\u0000\u0000\u00006>\u0001\u0000\u0000\u000078\u0005"+
-		"\u001b\u0000\u000089\u0005\u0004\u0000\u00009:\u0003\n\u0005\u0000:;\u0005"+
-		"\u0005\u0000\u0000;<\u0003\u0002\u0001\u0000<>\u0001\u0000\u0000\u0000"+
-		"=\u0016\u0001\u0000\u0000\u0000=\u0017\u0001\u0000\u0000\u0000=\u001b"+
-		"\u0001\u0000\u0000\u0000=\u001e\u0001\u0000\u0000\u0000=\"\u0001\u0000"+
-		"\u0000\u0000=&\u0001\u0000\u0000\u0000=.\u0001\u0000\u0000\u0000=7\u0001"+
-		"\u0000\u0000\u0000>\u0003\u0001\u0000\u0000\u0000?@\u0007\u0000\u0000"+
-		"\u0000@\u0005\u0001\u0000\u0000\u0000AF\u0005\"\u0000\u0000BC\u0005\n"+
-		"\u0000\u0000CE\u0005\"\u0000\u0000DB\u0001\u0000\u0000\u0000EH\u0001\u0000"+
-		"\u0000\u0000FD\u0001\u0000\u0000\u0000FG\u0001\u0000\u0000\u0000G\u0007"+
-		"\u0001\u0000\u0000\u0000HF\u0001\u0000\u0000\u0000IN\u0003\n\u0005\u0000"+
-		"JK\u0005\n\u0000\u0000KM\u0003\n\u0005\u0000LJ\u0001\u0000\u0000\u0000"+
-		"MP\u0001\u0000\u0000\u0000NL\u0001\u0000\u0000\u0000NO\u0001\u0000\u0000"+
-		"\u0000O\t\u0001\u0000\u0000\u0000PN\u0001\u0000\u0000\u0000QR\u0006\u0005"+
-		"\uffff\uffff\u0000RS\u0005\u000b\u0000\u0000S`\u0003\n\u0005\fTU\u0005"+
-		"\f\u0000\u0000U`\u0003\n\u0005\u000bVW\u0005\"\u0000\u0000WX\u0005\u0018"+
-		"\u0000\u0000X`\u0003\n\u0005\u0004YZ\u0005\u0004\u0000\u0000Z[\u0003\n"+
-		"\u0005\u0000[\\\u0005\u0005\u0000\u0000\\`\u0001\u0000\u0000\u0000]`\u0003"+
-		"\f\u0006\u0000^`\u0005\"\u0000\u0000_Q\u0001\u0000\u0000\u0000_T\u0001"+
-		"\u0000\u0000\u0000_V\u0001\u0000\u0000\u0000_Y\u0001\u0000\u0000\u0000"+
-		"_]\u0001\u0000\u0000\u0000_^\u0001\u0000\u0000\u0000`u\u0001\u0000\u0000"+
-		"\u0000ab\n\n\u0000\u0000bc\u0007\u0001\u0000\u0000ct\u0003\n\u0005\u000b"+
-		"de\n\t\u0000\u0000ef\u0007\u0002\u0000\u0000ft\u0003\n\u0005\ngh\n\b\u0000"+
-		"\u0000hi\u0007\u0003\u0000\u0000it\u0003\n\u0005\tjk\n\u0007\u0000\u0000"+
-		"kl\u0007\u0004\u0000\u0000lt\u0003\n\u0005\bmn\n\u0006\u0000\u0000no\u0005"+
-		"\u0016\u0000\u0000ot\u0003\n\u0005\u0007pq\n\u0005\u0000\u0000qr\u0005"+
-		"\u0017\u0000\u0000rt\u0003\n\u0005\u0006sa\u0001\u0000\u0000\u0000sd\u0001"+
-		"\u0000\u0000\u0000sg\u0001\u0000\u0000\u0000sj\u0001\u0000\u0000\u0000"+
-		"sm\u0001\u0000\u0000\u0000sp\u0001\u0000\u0000\u0000tw\u0001\u0000\u0000"+
-		"\u0000us\u0001\u0000\u0000\u0000uv\u0001\u0000\u0000\u0000v\u000b\u0001"+
-		"\u0000\u0000\u0000wu\u0001\u0000\u0000\u0000xy\u0007\u0005\u0000\u0000"+
-		"y\r\u0001\u0000\u0000\u0000\t\u0011*5=FN_su";
+		"\u0001\u0001\u0001\u0001\u0001\u0003\u0001:\b\u0001\u0001\u0001\u0001"+
+		"\u0001\u0001\u0001\u0001\u0001\u0001\u0001\u0001\u0001\u0003\u0001B\b"+
+		"\u0001\u0001\u0002\u0001\u0002\u0001\u0003\u0001\u0003\u0001\u0003\u0005"+
+		"\u0003I\b\u0003\n\u0003\f\u0003L\t\u0003\u0001\u0004\u0001\u0004\u0001"+
+		"\u0004\u0001\u0004\u0001\u0004\u0003\u0004S\b\u0004\u0001\u0005\u0001"+
+		"\u0005\u0001\u0005\u0005\u0005X\b\u0005\n\u0005\f\u0005[\t\u0005\u0001"+
+		"\u0006\u0001\u0006\u0001\u0006\u0001\u0006\u0001\u0006\u0001\u0006\u0003"+
+		"\u0006c\b\u0006\u0001\u0007\u0001\u0007\u0001\u0007\u0001\u0007\u0001"+
+		"\u0007\u0001\u0007\u0001\u0007\u0001\u0007\u0001\u0007\u0001\u0007\u0001"+
+		"\u0007\u0001\u0007\u0001\u0007\u0001\u0007\u0001\u0007\u0003\u0007t\b"+
+		"\u0007\u0001\u0007\u0001\u0007\u0001\u0007\u0001\u0007\u0001\u0007\u0001"+
+		"\u0007\u0001\u0007\u0001\u0007\u0001\u0007\u0001\u0007\u0001\u0007\u0001"+
+		"\u0007\u0001\u0007\u0001\u0007\u0001\u0007\u0001\u0007\u0001\u0007\u0001"+
+		"\u0007\u0005\u0007\u0088\b\u0007\n\u0007\f\u0007\u008b\t\u0007\u0001\b"+
+		"\u0001\b\u0001\b\u0000\u0001\u000e\t\u0000\u0002\u0004\u0006\b\n\f\u000e"+
+		"\u0010\u0000\u0006\u0001\u0000\u001c\u001f\u0001\u0000\u000b\r\u0002\u0000"+
+		"\t\t\u000e\u000f\u0001\u0000\u0010\u0011\u0001\u0000\u0012\u0013\u0001"+
+		"\u0000 #\u009e\u0000\u0015\u0001\u0000\u0000\u0000\u0002A\u0001\u0000"+
+		"\u0000\u0000\u0004C\u0001\u0000\u0000\u0000\u0006E\u0001\u0000\u0000\u0000"+
+		"\bR\u0001\u0000\u0000\u0000\nT\u0001\u0000\u0000\u0000\fb\u0001\u0000"+
+		"\u0000\u0000\u000es\u0001\u0000\u0000\u0000\u0010\u008c\u0001\u0000\u0000"+
+		"\u0000\u0012\u0014\u0003\u0002\u0001\u0000\u0013\u0012\u0001\u0000\u0000"+
+		"\u0000\u0014\u0017\u0001\u0000\u0000\u0000\u0015\u0013\u0001\u0000\u0000"+
+		"\u0000\u0015\u0016\u0001\u0000\u0000\u0000\u0016\u0018\u0001\u0000\u0000"+
+		"\u0000\u0017\u0015\u0001\u0000\u0000\u0000\u0018\u0019\u0005\u0000\u0000"+
+		"\u0001\u0019\u0001\u0001\u0000\u0000\u0000\u001aB\u0005\u0001\u0000\u0000"+
+		"\u001b\u001c\u0003\u0004\u0002\u0000\u001c\u001d\u0003\u0006\u0003\u0000"+
+		"\u001d\u001e\u0005\u0001\u0000\u0000\u001eB\u0001\u0000\u0000\u0000\u001f"+
+		" \u0003\u000e\u0007\u0000 !\u0005\u0001\u0000\u0000!B\u0001\u0000\u0000"+
+		"\u0000\"#\u0005\u001a\u0000\u0000#$\u0003\u0006\u0003\u0000$%\u0005\u0001"+
+		"\u0000\u0000%B\u0001\u0000\u0000\u0000&\'\u0005\u001b\u0000\u0000\'(\u0003"+
+		"\n\u0005\u0000()\u0005\u0001\u0000\u0000)B\u0001\u0000\u0000\u0000*.\u0005"+
+		"\u0002\u0000\u0000+-\u0003\u0002\u0001\u0000,+\u0001\u0000\u0000\u0000"+
+		"-0\u0001\u0000\u0000\u0000.,\u0001\u0000\u0000\u0000./\u0001\u0000\u0000"+
+		"\u0000/1\u0001\u0000\u0000\u00000.\u0001\u0000\u0000\u00001B\u0005\u0003"+
+		"\u0000\u000023\u0005\u0017\u0000\u000034\u0005\u0004\u0000\u000045\u0003"+
+		"\u000e\u0007\u000056\u0005\u0005\u0000\u000069\u0003\u0002\u0001\u0000"+
+		"78\u0005\u0018\u0000\u00008:\u0003\u0002\u0001\u000097\u0001\u0000\u0000"+
+		"\u00009:\u0001\u0000\u0000\u0000:B\u0001\u0000\u0000\u0000;<\u0005\u0019"+
+		"\u0000\u0000<=\u0005\u0004\u0000\u0000=>\u0003\u000e\u0007\u0000>?\u0005"+
+		"\u0005\u0000\u0000?@\u0003\u0002\u0001\u0000@B\u0001\u0000\u0000\u0000"+
+		"A\u001a\u0001\u0000\u0000\u0000A\u001b\u0001\u0000\u0000\u0000A\u001f"+
+		"\u0001\u0000\u0000\u0000A\"\u0001\u0000\u0000\u0000A&\u0001\u0000\u0000"+
+		"\u0000A*\u0001\u0000\u0000\u0000A2\u0001\u0000\u0000\u0000A;\u0001\u0000"+
+		"\u0000\u0000B\u0003\u0001\u0000\u0000\u0000CD\u0007\u0000\u0000\u0000"+
+		"D\u0005\u0001\u0000\u0000\u0000EJ\u0003\b\u0004\u0000FG\u0005\u0006\u0000"+
+		"\u0000GI\u0003\b\u0004\u0000HF\u0001\u0000\u0000\u0000IL\u0001\u0000\u0000"+
+		"\u0000JH\u0001\u0000\u0000\u0000JK\u0001\u0000\u0000\u0000K\u0007\u0001"+
+		"\u0000\u0000\u0000LJ\u0001\u0000\u0000\u0000MS\u0005$\u0000\u0000NO\u0005"+
+		"$\u0000\u0000OP\u0005\u0007\u0000\u0000PQ\u0005!\u0000\u0000QS\u0005\b"+
+		"\u0000\u0000RM\u0001\u0000\u0000\u0000RN\u0001\u0000\u0000\u0000S\t\u0001"+
+		"\u0000\u0000\u0000TY\u0003\u000e\u0007\u0000UV\u0005\u0006\u0000\u0000"+
+		"VX\u0003\u000e\u0007\u0000WU\u0001\u0000\u0000\u0000X[\u0001\u0000\u0000"+
+		"\u0000YW\u0001\u0000\u0000\u0000YZ\u0001\u0000\u0000\u0000Z\u000b\u0001"+
+		"\u0000\u0000\u0000[Y\u0001\u0000\u0000\u0000\\c\u0005$\u0000\u0000]^\u0005"+
+		"$\u0000\u0000^_\u0005\u0007\u0000\u0000_`\u0003\u000e\u0007\u0000`a\u0005"+
+		"\b\u0000\u0000ac\u0001\u0000\u0000\u0000b\\\u0001\u0000\u0000\u0000b]"+
+		"\u0001\u0000\u0000\u0000c\r\u0001\u0000\u0000\u0000de\u0006\u0007\uffff"+
+		"\uffff\u0000ef\u0005\t\u0000\u0000ft\u0003\u000e\u0007\fgh\u0005\n\u0000"+
+		"\u0000ht\u0003\u000e\u0007\u000bij\u0003\f\u0006\u0000jk\u0005\u0016\u0000"+
+		"\u0000kl\u0003\u000e\u0007\u0004lt\u0001\u0000\u0000\u0000mn\u0005\u0004"+
+		"\u0000\u0000no\u0003\u000e\u0007\u0000op\u0005\u0005\u0000\u0000pt\u0001"+
+		"\u0000\u0000\u0000qt\u0003\u0010\b\u0000rt\u0003\f\u0006\u0000sd\u0001"+
+		"\u0000\u0000\u0000sg\u0001\u0000\u0000\u0000si\u0001\u0000\u0000\u0000"+
+		"sm\u0001\u0000\u0000\u0000sq\u0001\u0000\u0000\u0000sr\u0001\u0000\u0000"+
+		"\u0000t\u0089\u0001\u0000\u0000\u0000uv\n\n\u0000\u0000vw\u0007\u0001"+
+		"\u0000\u0000w\u0088\u0003\u000e\u0007\u000bxy\n\t\u0000\u0000yz\u0007"+
+		"\u0002\u0000\u0000z\u0088\u0003\u000e\u0007\n{|\n\b\u0000\u0000|}\u0007"+
+		"\u0003\u0000\u0000}\u0088\u0003\u000e\u0007\t~\u007f\n\u0007\u0000\u0000"+
+		"\u007f\u0080\u0007\u0004\u0000\u0000\u0080\u0088\u0003\u000e\u0007\b\u0081"+
+		"\u0082\n\u0006\u0000\u0000\u0082\u0083\u0005\u0014\u0000\u0000\u0083\u0088"+
+		"\u0003\u000e\u0007\u0007\u0084\u0085\n\u0005\u0000\u0000\u0085\u0086\u0005"+
+		"\u0015\u0000\u0000\u0086\u0088\u0003\u000e\u0007\u0006\u0087u\u0001\u0000"+
+		"\u0000\u0000\u0087x\u0001\u0000\u0000\u0000\u0087{\u0001\u0000\u0000\u0000"+
+		"\u0087~\u0001\u0000\u0000\u0000\u0087\u0081\u0001\u0000\u0000\u0000\u0087"+
+		"\u0084\u0001\u0000\u0000\u0000\u0088\u008b\u0001\u0000\u0000\u0000\u0089"+
+		"\u0087\u0001\u0000\u0000\u0000\u0089\u008a\u0001\u0000\u0000\u0000\u008a"+
+		"\u000f\u0001\u0000\u0000\u0000\u008b\u0089\u0001\u0000\u0000\u0000\u008c"+
+		"\u008d\u0007\u0005\u0000\u0000\u008d\u0011\u0001\u0000\u0000\u0000\u000b"+
+		"\u0015.9AJRYbs\u0087\u0089";
 	public static final ATN _ATN =
 		new ATNDeserializer().deserialize(_serializedATN.toCharArray());
 	static {

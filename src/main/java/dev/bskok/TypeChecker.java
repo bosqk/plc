@@ -34,13 +34,18 @@ public class TypeChecker extends PjpLangBaseVisitor<LangType> {
     @Override
     public LangType visitDeclarationStatement(PjpLangParser.DeclarationStatementContext ctx) {
         LangType declaredType = parseDeclaredType(ctx.type());
-        for (var idToken : ctx.idList().ID()) {
-            String id = idToken.getText();
+        for (var idToken : ctx.idList().idDecl()) {
+            String id = idToken.ID().getText();
             if (symbols.containsKey(id)) {
-                report(idToken.getSymbol(), "Variable '" + id + "' is already declared.");
+                report(idToken.ID().getSymbol(), "Variable '" + id + "' is already declared.");
                 continue;
             }
-            symbols.put(id, declaredType);
+            if (idToken.ID() != null && idToken.INT() == null) { // scalar type
+                symbols.put(id, declaredType);
+            }
+            if (idToken.ID() != null && idToken.INT() != null) { // array type
+                symbols.put(id, toArrayType(declaredType));
+            }
         }
 
         return LangType.ERROR;
@@ -48,10 +53,10 @@ public class TypeChecker extends PjpLangBaseVisitor<LangType> {
 
     @Override
     public LangType visitReadStatement(PjpLangParser.ReadStatementContext ctx) {
-        for (var idToken : ctx.idList().ID()) {
-            String id = idToken.getText();
+        for (var idToken : ctx.idList().idDecl()) {
+            String id = idToken.ID().getText();
             if (!symbols.containsKey(id)) {
-                report(idToken.getSymbol(), "Variable '" + id + "' must be declared before read.");
+                report(idToken.ID().getSymbol(), "Variable '" + id + "' must be declared before read.");
             }
         }
         return LangType.ERROR;
@@ -102,22 +107,42 @@ public class TypeChecker extends PjpLangBaseVisitor<LangType> {
 
     @Override
     public LangType visitAssignment(PjpLangParser.AssignmentContext ctx) {
-        String id = ctx.ID().getText();
+        var lSide = ctx.lSide();
+        String id = lSide.ID().getText();
         LangType leftType = symbols.get(id);
         if (leftType == null) {
-            report(ctx.ID().getSymbol(), "Variable '" + id + "' must be declared before assignment.");
+            report(lSide.ID().getSymbol(), "Variable '" + id + "' must be declared before assignment.");
             leftType = LangType.ERROR;
         }
 
+        LangType targetType = leftType;
+        if (lSide.expression() == null) {
+            if (isArrayType(leftType)) {
+                report(lSide.ID().getSymbol(), "Array '" + id + "' must be indexed for assignment.");
+                targetType = LangType.ERROR;
+            }
+        } else {
+            if (!isArrayType(leftType)) {
+                report(lSide.ID().getSymbol(), "Variable '" + id + "' is not an array.");
+                targetType = LangType.ERROR;
+            } else {
+                LangType indexType = visit(lSide.expression());
+                if (indexType != LangType.INT && indexType != LangType.ERROR) {
+                    report(lSide.expression().getStart(), "Array index must be INT, got " + indexType + ".");
+                }
+                targetType = toBaseType(leftType);
+            }
+        }
+
         LangType rightType = visit(ctx.expression());
-        if (!isAssignable(leftType, rightType)) {
-            if (leftType != LangType.ERROR && rightType != LangType.ERROR) {
-                report(ctx.getStart(), "Cannot assign " + rightType + " to variable '" + id + "' of type " + leftType + ".");
+        if (!isAssignable(targetType, rightType)) {
+            if (targetType != LangType.ERROR && rightType != LangType.ERROR) {
+                report(ctx.getStart(), "Cannot assign " + rightType + " to variable '" + id + "' of type " + targetType + ".");
             }
             return LangType.ERROR;
         }
 
-        return leftType;
+        return targetType;
     }
 
     @Override
@@ -264,13 +289,35 @@ public class TypeChecker extends PjpLangBaseVisitor<LangType> {
 
     @Override
     public LangType visitVariableExpr(PjpLangParser.VariableExprContext ctx) {
-        String id = ctx.ID().getText();
+        var lSide= ctx.lSide();
+        String id = lSide.ID().getText();
         LangType type = symbols.get(id);
         if (type == null) {
-            report(ctx.ID().getSymbol(), "Variable '" + id + "' must be declared before use.");
+            report(lSide.ID().getSymbol(), "Variable '" + id + "' must be declared before use.");
             return LangType.ERROR;
         }
-        return type;
+
+        if (lSide.expression() == null) {
+            if (isArrayType(type)) {
+                report(lSide.ID().getSymbol(), "Array '" + id + "' must be indexed");
+                return LangType.ERROR;
+            }
+            return type; // scalar type
+        }
+
+        // we already know it's an array here
+        if (!isArrayType(type)) {
+            report(lSide.ID().getSymbol(), "Variable '" + id + "' is not an array");
+            return LangType.ERROR;
+        }
+
+        LangType expType = visit(lSide.expression());
+        if (expType != LangType.INT && expType != LangType.ERROR) {
+            report(lSide.ID().getSymbol(), "Array index must be a number");
+            return LangType.ERROR;
+        }
+
+        return toBaseType(type);
     }
 
     @Override
@@ -332,6 +379,30 @@ public class TypeChecker extends PjpLangBaseVisitor<LangType> {
         }
 
         return target == LangType.FLOAT && source == LangType.INT;
+    }
+
+    private LangType toArrayType(LangType scalarType) {
+        return switch (scalarType) {
+            case INT -> LangType.INT_ARR;
+            case FLOAT -> LangType.FLOAT_ARR;
+            case BOOL -> LangType.BOOL_ARR;
+            case STRING -> LangType.STRING_ARR;
+            default -> LangType.ERROR;
+        };
+    }
+
+    private LangType toBaseType(LangType arrayType) {
+        return switch (arrayType) {
+            case INT_ARR -> LangType.INT;
+            case FLOAT_ARR -> LangType.FLOAT;
+            case BOOL_ARR -> LangType.BOOL;
+            case STRING_ARR -> LangType.STRING;
+            default -> arrayType;
+        };
+    }
+
+    private boolean isArrayType(LangType type) {
+        return type == LangType.BOOL_ARR || type == LangType.FLOAT_ARR || type == LangType.STRING_ARR || type == LangType.INT_ARR;
     }
 
     private void report(Token token, String message) {

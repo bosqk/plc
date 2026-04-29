@@ -14,10 +14,15 @@ statement:
     | 'while' '(' expression ')' statement # WhileStatement
     ;
 
-type: 'int' | 'float' | 'bool' | 'string' ;
-idList: ID (',' ID)* ;
+type: INT_T | FLOAT_T | BOOL_T | STRING_T ;
+
+idList: idDecl (',' idDecl)* ;
+idDecl: ID | ID '[' INT ']' ;
 expressionList: expression (',' expression)* ;
 
+lSide : ID | ID '[' expression ']' ;
+
+// vyrazy, ktere maji nejaky vysledek
 expression:
     '-' expression # Unaryminus
     | '!' expression # LogicalNot
@@ -27,10 +32,10 @@ expression:
     | expression ('!=' | '==') expression # Comparison
     | expression '&&' expression # LogicalAnd
     | expression '||' expression # LogicalOr
-    | <assoc=right> ID '=' expression # Assignment
+    | <assoc=right> lSide '=' expression # Assignment
     | '(' expression ')' # Parentheses
     | literal # LiteralExpr
-    | ID # VariableExpr
+    | lSide # VariableExpr
     ;
 
 literal: INT | FLOAT | BOOL | STRING ;
@@ -44,7 +49,12 @@ WHILE: 'while' ;
 READ: 'read' ;
 WRITE: 'write' ;
 
-// literals
+INT_T: 'int' ;
+FLOAT_T: 'float' ;
+BOOL_T: 'bool' ;
+STRING_T: 'string' ;
+
+// literals (actual values)
 FLOAT: [0-9]+ '.' [0-9]* ;
 INT: [0-9]+ ;
 BOOL: 'true' | 'false' ;

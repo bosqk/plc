@@ -85,11 +85,23 @@ public interface PjpLangVisitor<T> extends ParseTreeVisitor<T> {
 	 */
 	T visitIdList(PjpLangParser.IdListContext ctx);
 	/**
+	 * Visit a parse tree produced by {@link PjpLangParser#idDecl}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitIdDecl(PjpLangParser.IdDeclContext ctx);
+	/**
 	 * Visit a parse tree produced by {@link PjpLangParser#expressionList}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
 	 */
 	T visitExpressionList(PjpLangParser.ExpressionListContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link PjpLangParser#lSide}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitLSide(PjpLangParser.LSideContext ctx);
 	/**
 	 * Visit a parse tree produced by the {@code LogicalNot}
 	 * labeled alternative in {@link PjpLangParser#expression}.
