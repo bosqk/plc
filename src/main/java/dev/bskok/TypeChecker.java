@@ -66,6 +66,38 @@ public class TypeChecker extends PjpLangBaseVisitor<LangType> {
     }
 
     @Override
+    public LangType visitFileOpenStatement(PjpLangParser.FileOpenStatementContext ctx) {
+        String id = ctx.ID().getText();
+
+        if (!symbols.containsKey(id)) {
+            report(ctx.ID().getSymbol(), "Variable '" + id + "' must be declared before use.");
+        }
+
+        LangType type = symbols.get(id);
+        if (type != LangType.FILE) {
+            report(ctx.ID().getSymbol(), "Variable '" + id + "' is not a file type to open.");
+        }
+        return LangType.ERROR;
+    }
+
+    @Override
+    public LangType visitFileWriteStatement(PjpLangParser.FileWriteStatementContext ctx) {
+        String id = ctx.ID().getText();
+
+        if (!symbols.containsKey(id)) {
+            report(ctx.ID().getSymbol(), "Variable '" + id + "' must be declared before write.");
+            return LangType.ERROR;
+        }
+
+        LangType type = symbols.get(id);
+        if (type != LangType.FILE) {
+            report(ctx.ID().getSymbol(), "Variable '" + id + "' is not a file type for writing.");
+        }
+        ctx.expressionList().expression().forEach(this::visit);
+        return LangType.ERROR;
+    }
+
+    @Override
     public LangType visitExpressionStatment(PjpLangParser.ExpressionStatmentContext ctx) {
         visit(ctx.expression());
         return LangType.ERROR;
@@ -311,6 +343,7 @@ public class TypeChecker extends PjpLangBaseVisitor<LangType> {
             case "float" -> LangType.FLOAT;
             case "bool" -> LangType.BOOL;
             case "string" -> LangType.STRING;
+            case "File" -> LangType.FILE;
             default -> {
                 report(ctx.getStart(), "Unknown type '" + ctx.getText() + "'.");
                 yield LangType.ERROR;

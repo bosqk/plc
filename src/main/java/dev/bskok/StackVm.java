@@ -1,6 +1,7 @@
 package dev.bskok;
 
 import java.io.BufferedReader;
+import java.io.BufferedWriter;
 import java.io.IOException;
 import java.io.Reader;
 import java.nio.file.Files;
@@ -60,7 +61,7 @@ public class StackVm {
                 requireArgCount(parts, 3, lineNo, op);
                 yield Instruction.full(op, parts[1], parsePushValue(parts[1], parts[2], lineNo));
             }
-            case "label", "jmp", "fjmp", "print" -> {
+            case "label", "jmp", "fjmp", "print", "fwrite" -> {
                 requireArgCount(parts, 2, lineNo, op);
                 yield Instruction.withValue(op, Integer.parseInt(parts[1]));
             }
@@ -68,7 +69,7 @@ public class StackVm {
                 requireArgCount(parts, 2, lineNo, op);
                 yield Instruction.withValue(op, parts[1]);
             }
-            case "mod", "concat", "and", "or", "not", "itof", "pop" -> Instruction.op(op);
+            case "mod", "concat", "and", "or", "not", "itof", "pop", "fopen" -> Instruction.op(op);
             default -> throw new IllegalArgumentException("Unknown opcode at line " + lineNo + ": " + op);
         };
     }
@@ -174,6 +175,31 @@ public class StackVm {
                 case "print" -> {
                     int count = asInt(inst.value());
                     printTopValues(count, output);
+                    pc++;
+                }
+                case "fopen" -> {
+                    String filename = String.valueOf(stack.pop());
+                    stack.push(Files.newBufferedWriter(Path.of(filename)));
+                    pc++;
+                }
+                case "fwrite" -> {
+                    int count = asInt(inst.value());
+                    List<Object> values = new ArrayList<>(count - 1);
+                    for (int i = 0; i < count - 1; i++) {
+                        values.add(stack.pop());
+                    }
+                    Object handle = stack.pop();
+                    if (!(handle instanceof BufferedWriter writer)) {
+                        throw new IllegalStateException("fappend expects BufferedWriter handle, got: " + handle);
+                    }
+                    for (int i = values.size() - 1; i >= 0; i--) {
+                        writer.write(String.valueOf(values.get(i)));
+                        if (i != 0) {
+                            writer.write(' ');
+                        }
+                    }
+                    writer.write('\n');
+                    writer.flush();
                     pc++;
                 }
                 default -> throw new IllegalStateException("Unsupported opcode during execution: " + op);

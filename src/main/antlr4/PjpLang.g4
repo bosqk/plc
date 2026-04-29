@@ -9,12 +9,14 @@ statement:
     | expression ';' # ExpressionStatment
     | 'read' idList ';' # ReadStatement
     | 'write' expressionList ';' # WriteStatement
+    | 'fopen' ID STRING ';' # FileOpenStatement
+    | 'fwrite' ID ',' expressionList ';' # FileWriteStatement
     | '{' statement* '}' # BlockStatement
     | 'if' '(' expression ')' statement ('else' statement)? # IfStatement
     | 'while' '(' expression ')' statement # WhileStatement
     ;
 
-type: 'int' | 'float' | 'bool' | 'string' ;
+type: 'int' | 'float' | 'bool' | 'string' | 'File';
 idList: ID (',' ID)* ;
 expressionList: expression (',' expression)* ;
 
