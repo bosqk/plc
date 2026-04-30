@@ -1,6 +1,7 @@
 package dev.bskok;
 
 import java.io.BufferedReader;
+import java.io.BufferedWriter;
 import java.io.IOException;
 import java.io.Reader;
 import java.nio.file.Files;
@@ -60,6 +61,11 @@ public class StackVm {
                 requireArgCount(parts, 3, lineNo, op);
                 yield Instruction.full(op, parts[1], parsePushValue(parts[1], parts[2], lineNo));
             }
+            case "fwrite" -> {
+                requireArgCount(parts, 3, lineNo, op);
+                // store the id and count together as a single string; executor will split
+                yield Instruction.withValue(op, parts[1] + " " + parts[2]);
+            }
             case "label", "jmp", "fjmp", "print" -> {
                 requireArgCount(parts, 2, lineNo, op);
                 yield Instruction.withValue(op, Integer.parseInt(parts[1]));
@@ -68,7 +74,7 @@ public class StackVm {
                 requireArgCount(parts, 2, lineNo, op);
                 yield Instruction.withValue(op, parts[1]);
             }
-            case "mod", "concat", "and", "or", "not", "itof", "pop" -> Instruction.op(op);
+            case "mod", "concat", "and", "or", "not", "itof", "pop", "fopen" -> Instruction.op(op);
             default -> throw new IllegalArgumentException("Unknown opcode at line " + lineNo + ": " + op);
         };
     }
@@ -97,6 +103,20 @@ public class StackVm {
                 }
                 case "push" -> {
                     stack.push(inst.value());
+                    pc++;
+                }
+                case "fopen" -> {
+                    Object val = stack.pop();
+                    if (!(val instanceof String)) {
+                        throw new IllegalStateException("fopen expects a STRING filename on stack");
+                    }
+                    String filename = (String) val;
+                    try {
+                        BufferedWriter writer = Files.newBufferedWriter(Path.of(filename));
+                        stack.push(writer);
+                    } catch (IOException e) {
+                        throw new IllegalStateException("Failed to open file: " + filename, e);
+                    }
                     pc++;
                 }
                 case "pop" -> {
@@ -174,6 +194,40 @@ public class StackVm {
                 case "print" -> {
                     int count = asInt(inst.value());
                     printTopValues(count, output);
+                    pc++;
+                }
+                case "fwrite" -> {
+                    // inst.value() is stored as "<id> <count>"
+                    String raw = (String) inst.value();
+                    String[] parts = raw.split(" ", 2);
+                    String id = parts[0];
+                    int count = Integer.parseInt(parts[1]);
+
+                    Object handle = memory.get(id);
+                    if (handle == null) {
+                        throw new IllegalStateException("File variable not opened: " + id);
+                    }
+                    if (!(handle instanceof BufferedWriter writer)) {
+                        throw new IllegalStateException("Variable '" + id + "' is not a file writer.");
+                    }
+
+                    List<Object> values = new ArrayList<>(count);
+                    for (int i = 0; i < count; i++) {
+                        values.add(stack.pop());
+                    }
+
+                    // write values in original order separated by space, then newline
+                    try {
+                        for (int i = count - 1; i >= 0; i--) {
+                            writer.write(String.valueOf(values.get(i)));
+                            if (i != 0) writer.write(' ');
+                        }
+                        writer.newLine();
+                        writer.flush();
+                    } catch (IOException e) {
+                        throw new IllegalStateException("Failed to write to file '" + id + "'", e);
+                    }
+
                     pc++;
                 }
                 default -> throw new IllegalStateException("Unsupported opcode during execution: " + op);

@@ -1,4 +1,3 @@
-int a;
-a = 20;
-
-write a;
+File f;
+fopen f "soubor.txt";
+f << 1 << 2.0 << "test";

@@ -73,6 +73,20 @@ public interface PjpLangVisitor<T> extends ParseTreeVisitor<T> {
 	 */
 	T visitWhileStatement(PjpLangParser.WhileStatementContext ctx);
 	/**
+	 * Visit a parse tree produced by the {@code FileOpenStatement}
+	 * labeled alternative in {@link PjpLangParser#statement}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitFileOpenStatement(PjpLangParser.FileOpenStatementContext ctx);
+	/**
+	 * Visit a parse tree produced by the {@code FileWriteStatement}
+	 * labeled alternative in {@link PjpLangParser#statement}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitFileWriteStatement(PjpLangParser.FileWriteStatementContext ctx);
+	/**
 	 * Visit a parse tree produced by {@link PjpLangParser#type}.
 	 * @param ctx the parse tree
 	 * @return the visitor result

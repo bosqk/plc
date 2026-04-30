@@ -83,6 +83,27 @@ public class Codegen extends PjpLangBaseVisitor<LangType> {
     }
 
     @Override
+    public LangType visitFileOpenStatement(PjpLangParser.FileOpenStatementContext ctx) {
+        String id = ctx.ID().getText();
+        String filename = ctx.STRING().getText();
+        emit(Instruction.full("push", "S", Instruction.unquote(filename)));
+        emit(Instruction.op("fopen"));
+        emit(Instruction.withValue("save", id));
+
+        return LangType.ERROR;
+    }
+
+    @Override
+    public LangType visitFileWriteStatement(PjpLangParser.FileWriteStatementContext ctx) {
+        String id = ctx.ID().getText();
+        ctx.expression().forEach(this::visit);
+        int count = ctx.expression().size();
+        emit(Instruction.withValue("fwrite", id + " " + count));
+
+        return LangType.ERROR;
+    }
+
+    @Override
     public LangType visitExpressionStatment(PjpLangParser.ExpressionStatmentContext ctx) {
         visit(ctx.expression());
         emit(Instruction.op("pop"));
@@ -358,6 +379,7 @@ public class Codegen extends PjpLangBaseVisitor<LangType> {
             case "float" -> LangType.FLOAT;
             case "bool" -> LangType.BOOL;
             case "string" -> LangType.STRING;
+            case "File" -> LangType.FILE;
             default -> LangType.ERROR;
         };
     }

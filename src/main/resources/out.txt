@@ -1,8 +1,7 @@
-push I 0
-save a
-push I 20
-save a
-load a
-pop
-load a
-print 1
+push S "soubor.txt"
+fopen
+save f
+push I 1
+push F 2.0
+push S "test"
+fwrite f 3

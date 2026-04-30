@@ -12,9 +12,11 @@ statement:
     | '{' statement* '}' # BlockStatement
     | 'if' '(' expression ')' statement ('else' statement)? # IfStatement
     | 'while' '(' expression ')' statement # WhileStatement
+    | 'fopen' ID STRING ';' # FileOpenStatement
+    | ID ('<<' expression)* ';' # FileWriteStatement
     ;
 
-type: 'int' | 'float' | 'bool' | 'string' ;
+type: 'int' | 'float' | 'bool' | 'string' | 'File' ;
 idList: ID (',' ID)* ;
 expressionList: expression (',' expression)* ;
 
